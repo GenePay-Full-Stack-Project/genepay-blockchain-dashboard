@@ -8,7 +8,9 @@ interface TransactionCardProps {
 export const TransactionCard: React.FC<TransactionCardProps> = ({ transaction }) => {
   const date = new Date(Number(transaction.timestamp) * 1000);
   const amountLKR = (Number(transaction.amount) / 100).toFixed(2);
+  const txTypeLabel = transaction.isPlatformFee ? 'Platform Fee' : 'Payment';
   const cardClass = transaction.isPlatformFee ? 'transaction-card platform-fee' : 'transaction-card';
+  const shortenedTxId = `${transaction.txIdOffchain.slice(0, 16)}...${transaction.txIdOffchain.slice(-6)}`;
 
   return (
     <div className={cardClass}>
@@ -27,9 +29,15 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({ transaction })
               </svg>
             )}
           </span>
-          <span className="tx-id-text">{transaction.txIdOffchain}</span>
+          <div className="tx-id-group">
+            <span className="tx-id-label">Transaction ID</span>
+            <span className="tx-id-text" title={transaction.txIdOffchain}>{shortenedTxId}</span>
+          </div>
         </div>
-        <div className="tx-amount">LKR {amountLKR}</div>
+        <div className="tx-meta">
+          <span className="tx-type-badge">{txTypeLabel}</span>
+          <div className="tx-amount">LKR {amountLKR}</div>
+        </div>
       </div>
       <div className="tx-details">
         <div className="tx-detail">
