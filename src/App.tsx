@@ -5,6 +5,7 @@ import type { Transaction, BlockchainStats } from './services/blockchain';
 import { TransactionCard } from './components/TransactionCard';
 import { StatCard } from './components/StatCard';
 import FloatingLines from './components/backgrounds/FloatingLines';
+import { DataTransferAnimation } from './components/backgrounds/DataTransferAnimation';
 import { getEnv } from "./config/env";
 
 const { RPC_URL, CONTRACT_ADDRESS } = getEnv();
@@ -108,6 +109,7 @@ function App() {
     <div className="dashboard">
       <div className="background-hero">
         <FloatingLines
+          linesGradient={['#4a4a4a', '#8a8a8a', '#d2d2d2']}
           enabledWaves={['top', 'middle', 'bottom']}
           lineCount={[10, 15, 20]}
           lineDistance={[8, 6, 4]}
@@ -115,7 +117,7 @@ function App() {
           bendStrength={-0.5}
           interactive={true}
           parallax={true}
-          mixBlendMode={'screen'}
+          mixBlendMode={'normal'}
         />
       </div>
 
@@ -124,6 +126,7 @@ function App() {
       <div className="header">
         <h1>FaceWallet Blockchain Audit</h1>
         <p className="subtitle">Transparent & Immutable Transaction Ledger</p>
+        <DataTransferAnimation />
       </div>
 
       {/* Configuration Section */}
